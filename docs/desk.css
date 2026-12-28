@@ -140,7 +140,7 @@ h1 {
 }
 h2 {
   font-size: 15px;
-  color: var(--green);
+  color: #117356;
   font-weight: 600;
 }
 h2:before {
@@ -457,7 +457,7 @@ tbody tr:hover {
     padding-inline: 6px;
   }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1060px) {
   .header-inner {
     flex-wrap: wrap;
     padding-top: 14px;
