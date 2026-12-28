@@ -96,7 +96,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncAnchor))
 
 <template>
 
-    <a class="skip" href="#main" :aria-current="activeAnchor === '#main' ? 'location' : undefined">Перейти к заявке</a>
+    <a class="skip" href="#main">Перейти к заявке</a>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="down" viewBox="0 0 24 24">
         <path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4" />
@@ -117,7 +117,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncAnchor))
           class="shell-brand"
           href="#main"
           aria-label="Кабинет покупателя, к обзору заявки"
-         :aria-current="activeAnchor === '#main' ? 'location' : undefined">
+        >
           <img :src="base + 'icon.svg'" width="34" height="34" alt="" />Линия снабжения
         </a>
         <nav class="shell-nav" aria-label="Разделы заявки">
