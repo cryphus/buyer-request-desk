@@ -19,11 +19,15 @@
     <symbol id="sheet" viewBox="0 0 24 24"><path d="M13 3H6a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.5zM13 3v6.5h6.5M8 13h8M8 16.5h5"/></symbol>
   </svg>
   <header class="heading-band">
-    <a href="#main">Кабинет покупателя</a>
-    <h1>Информация о заявке</h1>
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-label">Кабинет покупателя</span>
+        <h1>Информация о заявке</h1>
+      </div>
+      <div class="utility"><div class="demo"><label for="scenario">Демо:</label><select id="scenario" aria-label="Демонстрационный сценарий"><option value="received">Заявка принята</option><option value="sourcing">Идёт подбор</option><option value="partial" selected>Частичное предложение</option><option value="confirmed">Часть согласована</option></select></div><nav aria-label="Разделы заявки"><a class="org" href="#buyer">Реквизиты</a><a href="#positions">Состав заявки</a></nav></div>
+    </div>
   </header>
   <main class="page" id="main" tabindex="-1">
-    <div class="utility"><div class="demo"><label for="scenario">Демо:</label><select id="scenario" aria-label="Демонстрационный сценарий"><option value="received">Заявка принята</option><option value="sourcing">Идёт подбор</option><option value="partial" selected>Частичное предложение</option><option value="confirmed">Часть согласована</option></select></div><nav aria-label="Разделы заявки"><a class="org" href="#buyer">Реквизиты</a><a href="#positions">Состав заявки</a></nav></div>
     <noscript><p class="notice">Включите JavaScript, чтобы посмотреть предложение и счёт для выбранного этапа.</p></noscript>
     <p id="load-error" class="notice" hidden>Не удалось загрузить заявку. <button id="reload" type="button">Повторить</button></p>
     <div id="content" hidden>
@@ -72,7 +76,6 @@
     </div>
     <span id="announce" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
   </main>
-  <footer class="page"><span>Линия снабжения</span><span>Учебные данные · Не для реальных платежей</span></footer>
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>
