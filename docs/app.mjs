@@ -151,6 +151,18 @@ function show(key, {announce=false, updateURL=false} = {}) {
   if (announce) $("#announce").textContent = stageTitles[view.stage] + ". Подобрано позиций: " + view.quoted + ". " + paymentNames[view.payment] + ".";
 }
 
+// Keep the shell's location indicator consistent with native anchors and Back/Forward.
+function syncShellNavigation() {
+  const links = [...document.querySelectorAll(".shell-nav a")];
+  const active = links.find(link => link.hash === location.hash) || links[0];
+  links.forEach(link => {
+    if (link === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", syncShellNavigation);
+syncShellNavigation();
+
 async function init() {
   try {
     const response = await fetch(new URL("./data/order.json",import.meta.url));
