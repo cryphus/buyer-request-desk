@@ -1,15 +1,18 @@
+@import url("./fonts.css");
+
 :root {
-  --ink: #172233;
-  --muted: #58677a;
-  --line: #e0e5eb;
-  --blue: #1758d2;
-  --green: #117356;
+  --ink: #1b1b1b;
+  --muted: #666;
+  --line: #ececec;
+  --amber: #ffb300;
+  --accent-text: #805100;
+  --green: #1e9a5b;
 }
 body {
-  background: #f4f6f9;
+  background: #f3f3f3;
   color: var(--ink);
   font:
-    14px/1.45 "Segoe UI",
+    14px/1.45 Montserrat, "Segoe UI",
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -27,7 +30,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 3px solid #3376e9;
+  outline: 3px solid #11688f;
   outline-offset: 3px;
 }
 .skip {
@@ -100,7 +103,7 @@ dl div {
 }
 .shell-nav a[aria-current],
 .shell-nav a:hover {
-  color: var(--blue);
+  color: var(--accent-text);
   box-shadow: inset 0 -2px;
 }
 .demo {
@@ -118,7 +121,7 @@ dl div {
 select {
   background: white;
   color: var(--ink);
-  border: 1px solid #cdd5df;
+  border: 1px solid #ddd;
   border-radius: 7px;
   padding: 7px;
 }
@@ -163,12 +166,12 @@ h2:before {
 #steps li:not(:last-child):after {
   content: "";
   height: 2px;
-  background: #d6dce4;
+  background: #ececec;
   flex: 1;
   margin: 0 18px 0 9px;
 }
 #steps li.done:after {
-  background: #9ecabb;
+  background: #b9dfc8;
 }
 .marker {
   border-radius: 50%;
@@ -176,7 +179,7 @@ h2:before {
   place-items: center;
   width: 26px;
   height: 26px;
-  background: #e1e6ed;
+  background: #ececec;
   font-size: 13px;
 }
 .done .marker {
@@ -184,12 +187,12 @@ h2:before {
   background: var(--green);
 }
 .current {
-  color: var(--blue);
+  color: var(--accent-text);
 }
 .current .marker {
-  background: var(--blue);
-  color: white;
-  box-shadow: 0 0 0 4px #dae6fc;
+  background: var(--amber);
+  color: var(--ink);
+  box-shadow: 0 0 0 4px #fff3d6;
 }
 .later {
   color: var(--muted);
@@ -282,8 +285,8 @@ dd {
 }
 #payment[data-status="unpaid"],
 .waiting-badge {
-  color: #935007;
-  background: #fff2d9;
+  color: #774500;
+  background: #fff3d6;
   padding: 3px 8px;
   border-radius: 5px;
   font-size: 12px;
@@ -303,7 +306,7 @@ dd {
 .download-main {
   justify-content: center;
   gap: 8px;
-  border: 1px solid #cbd4e0;
+  border: 1px solid #ddd;
   color: var(--ink);
 }
 .pdf-label {
@@ -312,16 +315,16 @@ dd {
 }
 .download-main:hover,
 .filters button:hover {
-  background: #eef4ff;
-  color: var(--blue);
+  background: #fff3d6;
+  color: var(--accent-text);
 }
 .confirm {
-  color: white;
-  background: var(--blue);
+  color: var(--ink);
+  background: var(--amber);
   border: 1px solid transparent;
 }
 .confirm:hover {
-  background: #1246ac;
+  background: #f59e00;
 }
 #stage-copy {
   margin-top: 14px;
@@ -345,7 +348,7 @@ dd {
   color: var(--muted);
 }
 .filters button[aria-pressed="true"] {
-  color: var(--blue);
+  color: var(--accent-text);
   box-shadow: inset 0 -3px;
 }
 .filters span {
@@ -353,11 +356,11 @@ dd {
   padding: 1px 6px;
   font-size: 12px;
   border-radius: 5px;
-  background: #edf0f5;
+  background: #f3f3f3;
   margin-left: 3px;
 }
 .filters [aria-pressed="true"] span {
-  background: #e4eeff;
+  background: #fff3d6;
 }
 table {
   width: 100%;
@@ -378,7 +381,7 @@ td:last-child {
   padding-right: 22px;
 }
 thead th {
-  background: #f7f9fb;
+  background: #f7f7f7;
   color: var(--muted);
   font-weight: 500;
   font-size: 13px;
@@ -405,7 +408,7 @@ td {
   position: absolute;
   left: 22px;
   top: 18px;
-  background: #f5f6f8;
+  background: #f3f3f3;
   border-radius: 8px;
   padding: 4px;
 }
@@ -426,7 +429,7 @@ td {
   height: 105px;
 }
 tbody tr:hover {
-  background: #fafbfd;
+  background: #fafafa;
 }
 .footnote,
 #empty {
@@ -631,7 +634,7 @@ tbody tr:hover {
     cursor: pointer;
   }
   .demo:focus-within {
-    outline: 2px solid var(--blue);
+    outline: 2px solid var(--accent-text);
   }
   .filters,
   .shell-nav {
@@ -641,4 +644,8 @@ tbody tr:hover {
     padding: 1px 4px;
     margin: 0;
   }
+}
+
+#sum:not(.noamount) {
+  color: #c82824;
 }
