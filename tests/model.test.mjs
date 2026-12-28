@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {createHash} from "node:crypto";
-import {viewOf,filteredRows,rubles} from "../docs/model.mjs";
+import {viewOf,filteredRows,rubles} from "../src/model.mjs";
 const file=p=>fs.readFileSync(new URL('../'+p,import.meta.url));
-const data=JSON.parse(file('docs/data/order.json'));
+const data=JSON.parse(file('public/data/order.json'));
 test("официальный источник: 853933, 10 строк, 9 предложений на 13178600 копеек",()=>{
  const v=viewOf(data);assert.equal(data.number,"853933");assert.equal(v.rows.length,10);assert.equal(v.quoted,9);assert.equal(v.waiting,1);
  assert.equal(v.total,13178600);assert.equal(v.total,data.totalKopecks);assert.equal(v.invoice,'DEMO-853933');
@@ -29,7 +29,7 @@ test("неизвестный параметр возвращает основн�
  const before=JSON.stringify(data);for(const k of ['foo','__proto__','constructor',null])assert.equal(viewOf(data,k).key,'partial');assert.equal(before,JSON.stringify(data));
 });
 test("PDF в сборке идентичен оригиналу из материалов",()=>{
- const bytes=file('docs/materials/invoice-demo.pdf');assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+ const bytes=file('public/materials/invoice-demo.pdf');assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
  assert.equal(createHash('sha256').update(bytes).digest('hex'),'2ef1a0789df8505bd1e3615409a79b0af3f1978f07ba7931021730a383d8c7fd');
 });
 test("копейки не теряются при форматировании",()=>{assert.match(rubles(1099),/10,99/);assert.match(rubles(1200),/12/);});

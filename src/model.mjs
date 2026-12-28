@@ -1,4 +1,3 @@
-/** The supplied JSON is an immutable snapshot. Earlier/later demo states are views, not edits to order.json. */
 export const scenarios = Object.freeze({
   received:{stage:0,count:0,invoiced:false},
   sourcing:{stage:1,count:3,invoiced:false},
@@ -14,11 +13,10 @@ export function viewOf(order, key='partial') {
     if(matched) included++;
     const price=matched?item.unitPriceKopecks:null;
     return {id:item.id,request:item.clientName,qty:item.quantity,unit:item.unit,matched,
-      offer:matched?item.supplierName:null,price,total:matched?price*item.quantity:null,lead:matched?item.shippingEta:null};
+      offer:matched?item.supplierName:null, sku:matched?item.supplierSku:null,price,total:matched?price*item.quantity:null,lead:matched?item.shippingEta:null};
   });
   const quoted=rows.filter(row=>row.matched);
   return {...state,key:selected,rows,quoted:quoted.length,waiting:rows.length-quoted.length,
-    // Only round/format at the view boundary. Null means unknown, never a discount/free product.
     total:quoted.length?quoted.reduce((s,r)=>s+r.total,0):null,
     invoice:state.invoiced?order.invoice.number:null,payment:state.invoiced?order.paymentStatus:'not_billed'};
 }
