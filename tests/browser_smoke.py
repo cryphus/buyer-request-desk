@@ -20,7 +20,7 @@ def check(browser, width, height):
         expect(page.locator("#lines tbody tr")).to_have_count(10)
         assert page.locator("#sum").inner_text().replace("\xa0", " ") == "131 786 ₽"
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
-        if width <= 510:
+        if width <= 400:
             expect(page.locator("[aria-current=step] .step-caption")).to_have_text("Текущий этап")
             expect(page.locator("[aria-current=step] .step-caption")).to_be_visible()
             assert page.locator(".stepname").evaluate_all(
@@ -33,7 +33,7 @@ def check(browser, width, height):
         page.locator('[data-filter="quoted"]').click()
         expect(page.locator("#lines tbody tr")).to_have_count(9)
         with page.expect_download() as download:
-            page.locator("a[download]").click()
+            page.locator("#invoice-action a[download]").click()
         path = download.value.path()
         assert hashlib.sha256(path.read_bytes()).hexdigest() == INVOICE_HASH
         page.get_by_role("button", name="Согласовать 9 позиций").focus()
@@ -51,6 +51,8 @@ def check(browser, width, height):
         expect(page.locator("#summary")).to_contain_text("3 из 10")
         page.locator("a.org").click()
         expect(page.locator("#details")).to_contain_text("buyer@example.com")
+        expect(page.locator("#total-matched")).to_have_text("3 из 10")
+        expect(page.locator("#total-waiting")).to_have_text("7")
         assert not errors, errors
         print(f"OK: {width}×{height}, scenarios, filters, focus, PDF bytes, payer and no overflow.")
     finally:

@@ -1,172 +1,78 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f3f7fc" />
-    <meta
-      name="description"
-      content="Демонстрационный кабинет покупателя: обработка заявки, предложения поставщика и счета."
-    />
-    <title>Заявка № 853933 · Линия снабжения</title>
-    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="./desk.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Перейти к заявке</a>
-    <header class="topbar">
-      <div class="wrap navrow">
-        <div class="brand">
-          <img src="./icon.svg" width="38" height="38" alt="" /><span
-            >Линия<span class="brand-qual">снабжения</span></span
-          >
-        </div>
-        <nav aria-label="Навигация по заявке">
-          <a href="#positions">Позиции</a><a href="#invoice">Счёт</a>
-        </nav>
-        <a class="org" href="#buyer"
-          ><span class="monogram" aria-hidden="true">УП</span
-          ><span>Учебный покупатель</span></a
-        >
-      </div>
-    </header>
-    <main class="wrap" id="main" tabindex="-1">
-      <div class="contextbar">
-        <span class="crumb"
-          >Кабинет покупателя <span aria-hidden="true">/</span>
-          <b>Моя заявка</b></span
-        ><label class="demo"
-          ><span>Демо</span
-          ><select id="scenario" aria-label="Демонстрационный сценарий">
-            <option value="received">Заявка принята</option>
-            <option value="sourcing">Идёт подбор</option>
-            <option value="partial" selected>Частичное предложение</option>
-            <option value="confirmed">Часть согласована</option>
-          </select></label
-        >
-      </div>
-      <h1>Заявка <span id="number">№ 853933</span></h1>
-      <p class="deck">
-        <span id="project">Комплектующие для наружной канализации</span>
-      </p>
-      <noscript
-        ><p class="alert alert-warning">
-          Для просмотра предложения и смены этапа включите JavaScript.
-          <a href="./materials/invoice-demo.pdf"
-            >Скачать учебный счёт за 9 позиций</a
-          >.
-        </p></noscript
-      >
-      <p class="notice" id="load-error" hidden>
-        Не удалось загрузить заявку.
-        <button type="button" id="reload">Попробовать снова</button>
-      </p>
-      <div id="content" hidden>
-        <div class="overview">
-          <section class="process" aria-labelledby="stage-title">
-            <div class="stage-top">
-              <span class="eyebrow stage-kicker">Обработка заявки</span
-              ><span class="step-counter" id="stage-index"></span>
-            </div>
-            <h2 id="stage-title"></h2>
-            <p id="stage-copy"></p>
-            <ol
-              class="progressline"
-              id="steps"
-              aria-label="Этапы обработки"
-            ></ol>
-            <div id="stage-action"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Кабинет покупателя: обработка заявки, состав предложения, реквизиты и счёт.">
+  <title>Заявка № 853933 · Линия снабжения</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="./desk.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к заявке</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="sheet" viewBox="0 0 24 24"><path d="M13 3H6a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5V9.5zM13 3v6.5h6.5M8 13h8M8 16.5h5"/></symbol>
+  </svg>
+  <header class="heading-band">
+    <a href="#main">Кабинет покупателя</a>
+    <h1>Информация о заявке</h1>
+  </header>
+  <main class="page" id="main" tabindex="-1">
+    <div class="utility"><div class="demo"><label for="scenario">Демо:</label><select id="scenario" aria-label="Демонстрационный сценарий"><option value="received">Заявка принята</option><option value="sourcing">Идёт подбор</option><option value="partial" selected>Частичное предложение</option><option value="confirmed">Часть согласована</option></select></div><nav aria-label="Разделы заявки"><a class="org" href="#buyer">Реквизиты</a><a href="#positions">Состав заявки</a></nav></div>
+    <noscript><p class="notice">Включите JavaScript, чтобы посмотреть предложение и счёт для выбранного этапа.</p></noscript>
+    <p id="load-error" class="notice" hidden>Не удалось загрузить заявку. <button id="reload" type="button">Повторить</button></p>
+    <div id="content" hidden>
+      <header class="quote-heading"><h2>Заявка <span id="number">№ 853933</span></h2><h2 id="stage-title"></h2></header>
+      <div class="quote-grid">
+        <div class="cards">
+          <section class="info-panel" aria-labelledby="request-info">
+            <h3 id="request-info">Информация</h3>
+            <dl><div><dt>Номер заявки</dt><dd id="request-number">№ 853933</dd></div><div><dt>Назначение</dt><dd>Комплектующие для наружной канализации</dd></div><div><dt>Позиций в заявке</dt><dd id="position-count"></dd></div></dl>
           </section>
-          <section id="invoice" class="invoice" aria-labelledby="invoice-title">
-            <div class="invoicetop">
-              <span class="eyebrow" id="invoice-title">Счёт и оплата</span
-              ><span class="pay-tag" id="payment"></span>
-            </div>
-            <div class="invoice-caption" id="invoice-caption">Сумма подобранных товаров</div>
-            <strong class="amount" id="sum"></strong>
-            <p class="invoice-note" id="invoice-note"></p>
-            <div id="invoice-action"></div>
+          <section class="info-panel" id="overview" aria-labelledby="processing-title">
+            <h3 id="processing-title">Стоимость и статус</h3>
+            <dl><div><dt>Сумма подбора</dt><dd id="card-sum"></dd></div><div><dt>Готовые позиции</dt><dd id="card-count"></dd></div></dl>
+            <p id="stage-index"></p>
+            <ol id="steps" aria-label="Этапы обработки"></ol>
           </section>
-        </div>
-        <section id="positions" aria-labelledby="products-title">
-          <div class="section-title">
-            <div>
-              <h2 id="products-title">Состав заявки</h2>
-            </div>
-            <p id="summary" class="match-tally"></p>
-          </div>
-          <div class="items-panel">
-            <div class="filters" role="group" aria-label="Фильтр по подбору">
-              <button type="button" data-filter="all" aria-pressed="true">
-                Все <span></span></button
-              ><button type="button" data-filter="quoted" aria-pressed="false">
-                Подобраны <span></span></button
-              ><button type="button" data-filter="waiting" aria-pressed="false">
-                В подборе <span></span>
-              </button>
-            </div>
-            <div class="tablewrap">
-              <table id="lines" class="table align-middle">
-                <caption class="visually-hidden">
-                  Исходные позиции и товары поставщика. Цена и сумма указаны в
-                  рублях.
-                </caption>
-                <colgroup>
-                  <col class="col-no" />
-                  <col class="col-desc" />
-                  <col class="col-qty" />
-                  <col class="col-price" />
-                  <col class="col-total" />
-                  <col class="col-ship" />
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th scope="col">№</th>
-                    <th scope="col">Вы запросили / предлагаем</th>
-                    <th scope="col" class="num">Кол-во</th>
-                    <th scope="col" class="num">Цена</th>
-                    <th scope="col" class="num">Сумма</th>
-                    <th scope="col">Отгрузка</th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <div id="empty" hidden class="empty"></div>
-          </div>
-          <p class="footnote">
-            Сроки указаны для отгрузки со склада, не для доставки на объект.
-          </p>
-        </section>
-        <section
-          class="buyer"
-          id="buyer"
-          aria-label="Реквизиты покупателя и плательщика"
-        >
-          <details id="buyer-info">
-            <summary>
-              <span class="building" aria-hidden="true">▤</span
-              ><span
-                ><strong>Покупатель и плательщик</strong
-                ><small id="buyer-name"></small></span
-              ><span class="disclosure" aria-hidden="true"></span>
-            </summary>
+          <section class="info-panel" id="buyer" aria-labelledby="buyer-title">
+            <h3 id="buyer-title">Покупатель</h3>
             <dl id="details"></dl>
-          </details>
+          </section>
+        </div>
+        <aside class="summary-panel" id="invoice" aria-labelledby="summary-title">
+          <h3 id="summary-title">Итоги предложения</h3>
+          <dl>
+            <div><dt>Подобрано</dt><dd id="total-matched"></dd></div>
+            <div><dt>В подборе</dt><dd id="total-waiting"></dd></div>
+            <div class="grand-total"><dt id="total-title">Итого</dt><dd id="sum"></dd></div>
+          </dl>
+          <p id="invoice-caption" class="visually-hidden"></p><p id="invoice-note"></p>
+          <div class="payment-line"><span>Счёт и оплата</span><b id="payment"></b></div>
+          <div class="invoice-details"><span id="invoice-number"></span><small id="doc-note"></small></div>
+          <div id="invoice-action"></div>
+          <div id="stage-action"></div>
+          <p id="stage-copy"></p>
+        </aside>
+        <section class="items" id="positions" aria-labelledby="products-title">
+          <header class="section-title"><h3 id="products-title">Состав заявки</h3><p id="summary"></p></header>
+          <div class="filters" role="group" aria-label="Фильтр по подбору"><button type="button" data-filter="all" aria-pressed="true">Все <span></span></button><button type="button" data-filter="quoted" aria-pressed="false">Подобраны <span></span></button><button type="button" data-filter="waiting" aria-pressed="false">В подборе <span></span></button></div>
+          <div class="table-wrap"><table id="lines"><caption class="visually-hidden">Запрошенные позиции и предложения поставщика: наименование, цена, количество, сумма и срок отгрузки.</caption>
+            <colgroup><col class="c-item"><col class="c-qty"><col class="c-total"></colgroup>
+            <thead><tr><th scope="col">Товар</th><th scope="col" class="quantity-heading">Кол-во</th><th scope="col" class="total-heading">Сумма</th></tr></thead><tbody></tbody></table><p id="empty" hidden></p></div>
+          <p class="footnote">Сроки отгрузки отсчитываются после оплаты; время доставки до объекта в них не входит.</p>
+          <p id="total-note"></p>
         </section>
       </div>
-      <span
-        id="announce"
-        class="visually-hidden"
-        aria-live="polite"
-        aria-atomic="true"
-      ></span>
-    </main>
-    <footer class="wrap">
-      <span>Линия снабжения</span
-      ><span>Учебный кабинет · Данные вымышлены</span>
-    </footer>
-    <script type="module" src="./app.mjs"></script>
-  </body>
+    </div>
+    <span id="announce" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+  </main>
+  <footer class="page"><span>Линия снабжения</span><span>Учебные данные · Не для реальных платежей</span></footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
 </html>
