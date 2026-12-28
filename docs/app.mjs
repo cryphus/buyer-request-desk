@@ -1,6 +1,6 @@
 import { viewOf, filteredRows, rubles } from "./model.mjs";
 const $ = (s) => document.querySelector(s);
-const phases = ["Приём", "Запрос цен", "Предложение", "Согласование"];
+const phases = ["Приём", "Запрос цен", "Предложение", "Согласовано"];
 const stageTitles = [
   "Заявка принята",
   "Ищем предложения",
@@ -84,6 +84,16 @@ function showRows(announce = false) {
   });
   if (announce) $("#announce").textContent = "Показано позиций: " + rows.length;
 }
+// Keep the current step explicit on narrow screens, not just differentiated by color.
+function mobileStepCaption(index, stage) {
+  const label = node(
+    "small",
+    "step-caption",
+    index < stage ? "Пройден" : index === stage ? "Текущий этап" : "Впереди",
+  );
+  label.setAttribute("aria-hidden", "true"); // Screen readers already get aria-current and text.
+  return label;
+}
 function show(key, { announce = false, updateURL = false } = {}) {
   view = viewOf(data, key);
   filter = "all";
@@ -105,6 +115,7 @@ function show(key, { announce = false, updateURL = false } = {}) {
     li.append(
       node("span", "track", ""),
       node("span", "stepname", name),
+      mobileStepCaption(i, view.stage),
       node(
         "span",
         "visually-hidden",

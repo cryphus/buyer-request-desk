@@ -637,6 +637,9 @@ footer.wrap {
 [hidden] {
   display: none !important;
 }
+.step-caption {
+  display: none;
+}
 @media (max-width: 1000px) {
   .wrap {
     width: calc(100% - 48px);
@@ -855,11 +858,30 @@ footer.wrap {
     font-size: 0.76rem;
   }
   .stepname {
-    font-size: 0.71rem;
-    overflow-wrap: anywhere;
+    display: block;
+    font-size: 0.86rem;
+    overflow-wrap: normal;
   }
   .progressline {
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .progressline .track {
+    margin-bottom: 5px;
+  }
+  .progressline .step-caption {
+    display: block;
+    margin-top: 1px;
+    color: #c9d9cf;
+    font-size: 0.76rem;
+    font-weight: 400;
+  }
+  .progressline .current .step-caption {
+    color: var(--spring);
+    font-weight: 650;
+  }
+  .confirm {
+    min-height: 44px;
   }
   .process p {
     margin-bottom: 6px;

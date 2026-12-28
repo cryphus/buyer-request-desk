@@ -20,6 +20,12 @@ def check(browser, width, height):
         expect(page.locator("#lines tbody tr")).to_have_count(10)
         assert page.locator("#sum").inner_text().replace("\xa0", " ") == "131 786 ₽"
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        if width <= 510:
+            expect(page.locator("[aria-current=step] .step-caption")).to_have_text("Текущий этап")
+            expect(page.locator("[aria-current=step] .step-caption")).to_be_visible()
+            assert page.locator(".stepname").evaluate_all(
+                "(names) => names.every(n => n.offsetHeight <= parseFloat(getComputedStyle(n).lineHeight) + 1)"
+            ), "Narrow-screen step names should fit without internal word breaks"
         page.locator('[data-filter="waiting"]').click()
         expect(page.locator("#lines tbody tr")).to_have_count(1)
         expect(page.locator("#lines tbody")).to_contain_text("Тройник DN160/110 45°")
