@@ -46,9 +46,13 @@ function itemLine(row) {
     el.append(node("span","item-label",label + ": "),node("span","field-value",value));
     return el;
   }
+  const photo = node("img","product");
+  photo.src = "./parts/" + row.id + ".svg";
+  photo.alt = "";
+  item.append(photo);
   if (row.matched) {
     const proposal = node("div","offer-title");
-    proposal.append(node("span","item-label","Предлагаем: "),document.createTextNode(row.offer));
+    proposal.textContent = row.offer;
     item.append(proposal);
     if (original && original.supplierSku) {
       item.append(shortField("sku","Артикул",original.supplierSku));
@@ -57,15 +61,15 @@ function itemLine(row) {
   } else {
     item.append(node("div","offer-title",row.request),node("span","waiting-badge","Ожидает подбора"));
   }
-  item.append(shortField("price","Цена", rubles(row.price) + (row.matched ? " / " + row.unit : "")));
+  const price = numericField("price","Цена", rubles(row.price));
   const lead = row.matched ? (row.lead || "Уточняется").replace(" после оплаты","").replace(/(\d)-(\d)/,"$1–$2") : "Пока неизвестна";
-  item.append(shortField("lead","Отгрузка",lead));
+
   function numericField(cls,label,value) {
     const td = node("td",cls);
     td.append(node("span","mobile-label",label),node("span","field-value",value));
     return td;
   }
-  tr.append(item,numericField("qty","Количество",row.qty + " " + row.unit),numericField("total","Сумма",rubles(row.total)));
+  tr.append(item,numericField("dispatch","Отгрузка",row.matched ? lead : "—"),price,numericField("qty","Количество",row.qty + " " + row.unit),numericField("total","Сумма",rubles(row.total)));
   return tr;
 }
 
@@ -92,8 +96,7 @@ function show(key, {announce=false, updateURL=false} = {}) {
     u.searchParams.set("scene",view.key);
     history.replaceState(null,"",u);
   }
-  $("#stage-title").textContent = "Статус: " + stageTitles[view.stage];
-  $("#stage-index").textContent = "Этап " + (view.stage + 1) + " из 4";
+  $("#stage-title").textContent = stageTitles[view.stage];
   $("#stage-copy").textContent = copy[view.stage];
   $("#steps").replaceChildren(...phases.map((name,i) => {
      const marker = node("span","marker");
@@ -119,8 +122,6 @@ function show(key, {announce=false, updateURL=false} = {}) {
     $("#stage-action").append(confirm);
   }
   const amount = view.quoted ? rubles(view.total) : "—";
-  $("#card-sum").textContent = view.quoted ? amount : "Пока нет оценки";
-  $("#card-count").textContent = view.quoted + " из " + view.rows.length;
   $("#sum").textContent = view.quoted ? amount : "Пока нет оценки";
   $("#sum").classList.toggle("noamount",!view.quoted);
   $("#total-title").textContent = view.key === "confirmed" ? "Согласовано" : "Итого";
@@ -169,8 +170,6 @@ async function init() {
     if (!response.ok) throw Error("http");
     data = await response.json();
     $("#number").textContent = "№ " + data.number;
-    $("#request-number").textContent = "№ " + data.number;
-    $("#position-count").textContent = data.items.length;
     const entries = [
       ["Организация / плательщик",data.payer.name],
       ["ИНН / КПП",data.payer.inn + " / " + data.payer.kpp],
