@@ -118,7 +118,7 @@ onUnmounted(() => window.removeEventListener('hashchange', syncAnchor))
           href="#main"
           aria-label="Кабинет покупателя, к обзору заявки"
         >
-          <img :src="base + 'icon.svg'" width="34" height="34" alt="" />Линия снабжения
+          <img :src="base + 'icon.svg'" width="34" height="34" alt="" />Гектор
         </a>
         <nav class="shell-nav" aria-label="Разделы заявки">
           <a href="#main" :aria-current="activeAnchor === '#main' ? 'location' : undefined">Обзор</a>
