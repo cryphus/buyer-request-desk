@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#153d34" />
+    <meta name="theme-color" content="#f3f7fc" />
     <meta
       name="description"
       content="Демонстрационный кабинет покупателя: обработка заявки, предложения поставщика и счета."
@@ -66,9 +66,7 @@
         <div class="overview">
           <section class="process" aria-labelledby="stage-title">
             <div class="stage-top">
-              <span class="eyebrow"
-                ><i class="signal" aria-hidden="true"></i> Обработка
-                заявки</span
+              <span class="eyebrow stage-kicker">Обработка заявки</span
               ><span class="step-counter" id="stage-index"></span>
             </div>
             <h2 id="stage-title"></h2>
@@ -78,12 +76,14 @@
               id="steps"
               aria-label="Этапы обработки"
             ></ol>
+            <div id="stage-action"></div>
           </section>
           <section id="invoice" class="invoice" aria-labelledby="invoice-title">
             <div class="invoicetop">
               <span class="eyebrow" id="invoice-title">Счёт и оплата</span
               ><span class="pay-tag" id="payment"></span>
             </div>
+            <div class="invoice-caption" id="invoice-caption">Сумма подобранных товаров</div>
             <strong class="amount" id="sum"></strong>
             <p class="invoice-note" id="invoice-note"></p>
             <div id="invoice-action"></div>
@@ -92,7 +92,6 @@
         <section id="positions" aria-labelledby="products-title">
           <div class="section-title">
             <div>
-              <div class="eyebrow muted">Спецификация</div>
               <h2 id="products-title">Состав заявки</h2>
             </div>
             <p id="summary" class="match-tally"></p>

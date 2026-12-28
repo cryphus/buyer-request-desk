@@ -129,6 +129,7 @@ function show(key, { announce = false, updateURL = false } = {}) {
     return li;
   });
   $("#steps").replaceChildren(...nodes);
+  $("#stage-action").replaceChildren();
   if (view.key === "partial") {
     const confirm = node("button", "confirm", "Согласовать 9 позиций");
     confirm.type = "button";
@@ -137,10 +138,11 @@ function show(key, { announce = false, updateURL = false } = {}) {
       $("#stage-title").setAttribute("tabindex", "-1");
       $("#stage-title").focus({ preventScroll: true });
     };
-    $("#stage-copy").append(document.createElement("br"), confirm);
+    $("#stage-action").append(confirm);
   }
   $("#payment").textContent = paymentNames[view.payment];
   $("#payment").dataset.status = view.payment;
+  $("#invoice-caption").textContent = view.invoice ? "К оплате по счёту" : "Сумма подобранных товаров";
   $("#sum").textContent = view.quoted ? rubles(view.total) : "Пока нет оценки";
   $("#sum").classList.toggle("noamount", !view.quoted);
   const invoiceNotes = {
@@ -156,7 +158,7 @@ function show(key, { announce = false, updateURL = false } = {}) {
   const action = $("#invoice-action");
   action.replaceChildren();
   if (view.invoice) {
-    const a = node("a", "btn btn-dark download");
+    const a = node("a", "btn download");
     a.href = "./materials/invoice-demo.pdf";
     a.download = "Счёт-" + view.invoice + ".pdf";
     a.innerHTML = docIcon;
